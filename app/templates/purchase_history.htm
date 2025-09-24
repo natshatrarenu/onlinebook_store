@@ -1,0 +1,39 @@
+{% extends 'admin_navbar.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">Purchase History</h2>
+
+    {% for entry in purchase_data %}
+        <div class="mb-4 p-4 shadow-lg rounded bg-white">
+            <h4 class="text-secondary">
+                {{ entry.user.username }} ({{ entry.user.email }})
+            </h4>
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Purchase Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for purchase in entry.purchases %}
+                        <tr>
+                            <td>{{ purchase.book.title }}</td>
+                            <td>{{ purchase.purchase_date|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <form method="post" action="{% url 'delete_record' 'purchase' purchase.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-warning btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

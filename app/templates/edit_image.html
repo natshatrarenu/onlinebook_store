@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit Profile Image</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Online Book Store</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="{% url 'cart_view' %}">
+                View Cart
+                <span class="badge bg-danger" id="cart-count">{{ request.session.cart_count|default:"0" }}</span>
+            </a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'new_collections' %}">New Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+        <form class="d-flex mb-3 mb-lg-0" action="{% url 'author_search' %}" method="GET" role="search">
+            <input class="form-control me-2" type="search" name="searchQuery" placeholder="Search" aria-label="Search" />
+            <button class="btn btn-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+</nav>
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow p-4" style="width: 100%; max-width: 500px;">
+        <h3 class="text-center mb-4">Edit Profile Image</h3>
+
+        <form method="POST" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3 text-center">
+                {% if user.profile.image.url %}
+                    <img src="{{ user.profile.image.url }}" alt="Current Profile Image" class="img-fluid img-thumbnail mb-3" style="max-width: 150px; height: auto;">
+                {% else %}
+                    <p>No image uploaded.</p>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label for="imageInput" class="form-label">Upload New Image</label>
+                <input type="file" class="form-control" name="image" id="imageInput" required />
+            </div>
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <button type="submit" class="btn btn-success flex-grow-1 flex-md-grow-0">Save Image</button>
+                <a href="{% url 'profile' %}" class="btn btn-secondary flex-grow-1 flex-md-grow-0 text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-2 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">
+            Conditions of Use & Privacy Notice · Interest-Based Ads <br />
+            © 1996–2025, Online Book Store, Inc. or its affiliates
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

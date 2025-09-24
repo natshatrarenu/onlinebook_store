@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+
+
+{% for book in books %}
+  <div class="col-md-4 text-center mt-5">
+    <img class="img-fluid w-50 h-50" src="{{ book.image.url }}" alt="{{ book.name }}">
+    <h3 class="text-danger">{{ book.name }}</h3>
+    <h4 class="text-black">by {{ book.author }}</h4>
+    <h6 class="text-black">M.R.P.: ₹{{ book.price }}/-</h6>
+   
+  </div>
+{% endfor %}
+
+  
+  
+</body>
+</html>

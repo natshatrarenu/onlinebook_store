@@ -1,0 +1,16 @@
+{% extends 'admin_navbar.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Update Stock for: {{ book.title }}</h2>
+    <p>Current Stock: <strong>{{ book.stock }}</strong></p>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Add Stock Quantity:</label>
+            <input type="number" name="stock" class="form-control" required min="1">
+        </div>
+        <button type="submit" class="btn btn-success mt-3">Update Stock</button>
+    </form>
+</div>
+{% endblock %}

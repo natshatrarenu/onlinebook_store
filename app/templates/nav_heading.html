@@ -1,0 +1,18 @@
+{% extends 'navbar_home.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="p-5 text-center bg-white bg-opacity-90 rounded-4 shadow-lg">
+        <h1 class="display-4 fw-bold mb-3 text-dark">ONLINE BOOK STORE</h1>
+        <p class="lead text-dark">Discover your favorite books, authors, and new arrivals. Login or Register to start exploring!</p>
+        <a href="{% url 'login_page' %}" class="btn btn-success btn-lg mt-3 me-2">
+            <i class="fas fa-sign-in-alt me-2"></i> Login
+        </a>
+        <a href="{% url 'signup_froentend' %}" class="btn btn-primary btn-lg mt-3">
+            <i class="fas fa-user-plus me-2"></i> Register
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'admin_navbar.html' %}
+
+{% block content %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Book Title</th>
+            <th>Stock</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.stock }}</td>
+            <td>
+               
+                <a href="{% url 'update_stock' book.id %}" class="btn btn-sm btn-primary">Update Stock</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

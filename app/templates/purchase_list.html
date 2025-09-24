@@ -1,0 +1,29 @@
+{% extends 'admin_navbar.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">Purchase History</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Book Name</th>
+                <th>Purchase Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if purchases %}
+                {% for purchase in purchases %}
+                    <tr>
+                        <td>{{ purchase.book.title }}</td>
+                        <td>{{ purchase.purchase_date|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2" class="text-center">No purchase history found</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

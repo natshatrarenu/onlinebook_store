@@ -1,0 +1,80 @@
+{% extends 'admin_navbar.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-5 fw-bold text-uppercase">📊 Admin Dashboard</h1>
+    
+    <div class="row g-4">
+        
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 dashboard-card h-100">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-primary text-white mb-3">
+                        <i class="bi bi-book-half fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Total Books</h5>
+                    <p class="card-text display-6 fw-bold text-primary">150</p>
+                    <a href="{% url 'manage_books' %}" class="btn btn-outline-primary rounded-pill px-4">Manage Books</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 dashboard-card h-100">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-success text-white mb-3">
+                        <i class="bi bi-people-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">User Registrations</h5>
+                    <p class="card-text display-6 fw-bold text-success">75</p>
+                    <a href="#" class="btn btn-outline-success rounded-pill px-4">View Users</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 dashboard-card h-100">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-warning text-white mb-3">
+                        <i class="bi bi-cart-check-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Orders</h5>
+                    <p class="card-text display-6 fw-bold text-warning">42</p>
+                    <a href="#" class="btn btn-outline-warning rounded-pill px-4">Manage Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .dashboard-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-radius: 20px;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #4e73df, #224abe);
+    }
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #1cc88a, #198754);
+    }
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #f6c23e, #e0a800);
+    }
+</style>
+{% endblock %}
